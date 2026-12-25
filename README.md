@@ -69,4 +69,4 @@ Raw landmark streams jitter and drop for a few frames whenever fingers cross or 
 
 ---
 
-Elsewhere: [Portfolio repository](https://github.com/ahmadbadawiTzy/ahmad-badawi-portfolio) and [LinkedIn](https://www.linkedin.com/in/ahmad-badawi-b87274410/).
+Elsewhere: [Portfolio](https://ahmad-badawi-dev-portfolio.vercel.app/), [LinkedIn](https://www.linkedin.com/in/ahmad-badawi-b87274410/), and [Instagram](https://www.instagram.com/1hmdbdw_/).
