@@ -1,49 +1,72 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/rule-light.svg">
+  <img alt="" src="assets/rule-light.svg" width="100%">
+</picture>
+
 # Ahmad Badawi
 
-**Software Engineer — AI/ML, Computer Vision & Application Development**
+Information Systems student in Bekasi, Indonesia. Most of my time goes into computer vision pipelines, applied ML tools, and mobile/web apps that have to work outside a notebook.
 
-Building practical intelligent systems, computer vision pipelines, and cross-platform applications. Focused on turning machine learning models into reliable, usable software.
-
-[Portfolio](https://github.com/ahmadbadawiTzy/ahmad-badawi-portfolio) · [Repositories](https://github.com/ahmadbadawiTzy?tab=repositories)
+Right now I am cleaning up the architecture and backend security on **OopsieEats**, tuning hand-tracking stability for webcam effects, and drafting the offline-first spec for an Android study planner.
 
 ---
 
-### Engineering Focus
+## Selected work
 
-- **Computer Vision & Deep Learning**: Object detection (YOLO), real-time hand tracking & visual effects (OpenCV, MediaPipe), and image classification pipelines.
-- **Applied AI & RAG**: Retrieval-Augmented Generation and on-device AI integration for educational and productivity tools.
-- **Mobile & Web Engineering**: Cross-platform mobile apps with Flutter/Dart, Android Native, and modern web interfaces with TypeScript/React.
+### [OopsieEats](https://github.com/ahmadbadawiTzy/OopsieEats) `active`
+
+A nutrition tracking app split into two clients over one serverless backend: a Flutter mobile app for daily logging and a separate React/Vite CMS for staff managing food catalogs and articles.
+
+The mobile side runs a 29-class YOLO26n TFLite model on-device (`tflite_flutter`) with manual portion confirmation, Mifflin-St Jeor calorie estimates, and Atwater macro checks. The trickier part has been keeping meal photos private without overcomplicating auth—images sit in a private Supabase bucket and are served via signed URLs from Deno Edge Functions, while Firestore rules and RBAC guard staff operations.
+
+<sub>Dart, Flutter, TypeScript, React, TFLite, Firebase, Supabase</sub>
+
+<br>
+
+### [Socratica](https://github.com/ahmadbadawiTzy/Socratica) `hackathon mvp`
+
+Built for the IBM SkillsBuild × Hacktiv8 National Hackathon around a simple frustration: generic chatbots hand students finished homework instead of helping them think through a problem.
+
+Implemented an async FastAPI backend (SQLAlchemy async, Alembic, PostgreSQL, Argon2, strict mypy), a Next.js frontend, and Langflow + Gemini retrieval flows grounded in uploaded course materials. The main design trade-off was restraining the model to ask progressive Socratic follow-ups and escalate out-of-scope questions to instructors rather than guessing.
+
+<sub>Python, FastAPI, TypeScript, Next.js, PostgreSQL, Langflow, Docker</sub>
+
+<br>
+
+### [Banana-Ripeness-AI](https://github.com/ahmadbadawiTzy/Banana-Ripeness-AI) `finished`
+
+An image classification pipeline for four banana ripeness stages (`unripe`, `ripe`, `overripe`, `rotten`) wrapped in a small Flask web app and CLI (~20 ms inference).
+
+My earlier Random Forest baseline (V3, 16 features) hit 93.1% test accuracy on clean photos but only survived 2 of 6 background-swap tests. Moving to multi-mask HSV + GrabCut segmentation, 41 color/texture features (RGB, HSV, GLCM, LBP, edge density, percentiles), and `HistGradientBoosting` (V4.1) brought background robustness to 6/6 with 93.68% test accuracy (0.9313 macro F1).
+
+<sub>Python, scikit-learn, OpenCV, scikit-image, Flask</sub>
+
+<br>
+
+### [Hologram_Glitch_Band](https://github.com/ahmadbadawiTzy/Hologram_Glitch_Band) `experiment`
+
+Real-time webcam hologram effects driven by MediaPipe Tasks API hand landmarks in OpenCV, split between multi-finger panels (*Finger Energy Link*) and an 11-effect ribbon mode controlled by pinch gestures.
+
+Raw landmark streams jitter and drop for a few frames whenever fingers cross or move fast. Making it feel responsive required position smoothing, gesture hysteresis, a 250 ms hold on tracking loss (180 ms for finger-bend drops), and spring-mass damping on the band corners.
+
+<sub>Python, OpenCV, MediaPipe, NumPy</sub>
 
 ---
 
-### Featured Projects
+## Smaller notes
 
-| Project | Summary & Technical Value | Primary Stack |
-| :--- | :--- | :--- |
-| [**Socratica**](https://github.com/ahmadbadawiTzy/Socratica) | AI-powered educational assistant combining Retrieval-Augmented Generation (RAG) and Socratic Learning for grounded, guided study from course materials. | `Python` `RAG` |
-| [**OopsieEats**](https://github.com/ahmadbadawiTzy/OopsieEats) | Nutrition tracking mobile application featuring Firebase integration and on-device food analysis. | `Flutter` `Dart` `Firebase` |
-| [**KerjaiAja**](https://github.com/ahmadbadawiTzy/KerjaiAja) | Android Native academic productivity platform for assignment tracking, study scheduling, collaboration, and adaptive on-device AI assistance. | `Android` `On-Device AI` |
-| [**Banana-Ripeness-AI**](https://github.com/ahmadbadawiTzy/Banana-Ripeness-AI) | Machine learning classification system for banana ripeness using HistGradientBoosting and computer vision (`93.68%` test accuracy). | `Python` `ML` `Computer Vision` |
-| [**fire-detection**](https://github.com/ahmadbadawiTzy/fire-detection) | Real-time fire detection pipeline built on a custom fine-tuned YOLO model. | `Python` `YOLO` |
-| [**Hologram_Glitch_Band**](https://github.com/ahmadbadawiTzy/Hologram_Glitch_Band) | Real-time webcam hologram effects with hand tracking and spring-mass physics (11 visual effects). | `Python` `OpenCV` `MediaPipe` |
+- **[fire-detection](https://github.com/ahmadbadawiTzy/fire-detection)** — Custom fine-tuned YOLO webcam detector with an anti-spoofing check (`verification.py`) looking at flicker, moire, glare, and saturation to reject fire photos shown on a phone screen.
+- **[KerjaiAja](https://github.com/ahmadbadawiTzy/KerjaiAja)** — Still in design and planning (41 ADRs covering an offline-first Room database and optional on-device Gemma via LiteRT-LM). No Android application code in the repository yet.
 
 ---
 
-### Technical Stack
+## Tools I actually reach for
 
-- **Languages**: Python, Dart, TypeScript, JavaScript
-- **AI / ML & Computer Vision**: PyTorch, YOLO, OpenCV, MediaPipe, HistGradientBoosting, RAG
-- **Mobile & Frontend**: Flutter, Android Native, React, Next.js
-- **Backend & Database**: Firebase, Supabase
-- **Tools & Infrastructure**: Git, GitHub, Vite, Vercel
+- **Vision & ML**: Python, OpenCV, MediaPipe, Ultralytics YOLO, scikit-learn, TFLite
+- **Apps & Web**: Flutter, Dart, TypeScript, React, Next.js, FastAPI, Flask
+- **Data & Infra**: Firebase, Supabase, PostgreSQL, Docker, Git, Linux
 
 ---
 
-### GitHub Activity
-
-<div align="center">
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=ahmadbadawiTzy&show_icons=true&hide_border=true&theme=transparent)
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=ahmadbadawiTzy&layout=compact&hide_border=true&theme=transparent)
-
-</div>
+Elsewhere: [Portfolio repository](https://github.com/ahmadbadawiTzy/ahmad-badawi-portfolio) and [LinkedIn](https://www.linkedin.com/in/ahmad-badawi-b87274410/).
