@@ -56,6 +56,8 @@ Raw landmark streams jitter and drop for a few frames whenever fingers cross or 
 
 ## Smaller notes
 
+- **[loopin](https://github.com/ahmadbadawiTzy/loopin)** — Flutter application backed by Supabase with integration tests and Play Store release assets.
+- **[kedaiqyu](https://github.com/ahmadbadawiTzy/kedaiqyu)** — Point-of-sale and sales management app for a grocery store (*toko sembako*), built with Flutter and Supabase.
 - **[fire-detection](https://github.com/ahmadbadawiTzy/fire-detection)** — Custom fine-tuned YOLO webcam detector with an anti-spoofing check (`verification.py`) looking at flicker, moire, glare, and saturation to reject fire photos shown on a phone screen.
 - **[KerjaiAja](https://github.com/ahmadbadawiTzy/KerjaiAja)** — Still in design and planning (41 ADRs covering an offline-first Room database and optional on-device Gemma via LiteRT-LM). No Android application code in the repository yet.
 
