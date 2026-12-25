@@ -1,10 +1,8 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/rule-light.svg">
-  <img alt="" src="assets/rule-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img alt="Ahmad Badawi" src="assets/hero-light.svg" width="100%">
 </picture>
-
-# Ahmad Badawi
 
 Information Systems student in Bekasi, Indonesia. Most of my time goes into computer vision pipelines, applied ML tools, and mobile/web apps that have to work outside a notebook.
 
